@@ -370,6 +370,8 @@ See https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-tekto
 | `toolchain-build-image` | Image to use for `build` task | `icr.io/continuous-delivery/pipeline/pipeline-base-ubi:3.72` | No | string |
 
 #### Build - Tekton Task(s)
+- **[git-commit-inventory-repo-task](#git-commit-inventory-repo-task)**: 
+
 ##### git-commit-inventory-repo-task
 
 git-commit-inventory-repo-task task
@@ -567,6 +569,8 @@ See https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-tekto
 | `scm-type` | source code type used (github, github-ent, gitlab) | `bitbucket` | No | string |
 
 #### Rolling Deployment - Tekton Task(s)
+- **[download-artifacts](#download-artifacts)**: 
+
 ##### download-artifacts
 
 download-artifacts task
@@ -797,6 +801,8 @@ See https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-tekto
 | `scm-type` | source code type used (github, github-ent, gitlab) | `bitbucket` | No | string |
 
 #### Blue-Green Deployment - Tekton Task(s)
+- **[download-artifacts](#download-artifacts)**: 
+
 ##### download-artifacts
 
 download-artifacts task
@@ -1039,6 +1045,8 @@ See https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-tekto
 | `scm-type` | source code type used (github, github-ent, gitlab) | - | Yes | string |
 
 #### Canary Deployment - Tekton Task(s)
+- **[download-artifacts](#download-artifacts)**: 
+
 ##### download-artifacts
 
 download-artifacts task
@@ -1237,6 +1245,8 @@ See https://cloud.ibm.com/docs/ContinuousDelivery?topic=ContinuousDelivery-tekto
 | `scm-type` | source code type used (github, github-ent, gitlab) | `bitbucket` | No | string |
 
 #### Satellite Deployment - Tekton Task(s)
+- **[download-artifacts](#download-artifacts)**: 
+
 ##### download-artifacts
 
 download-artifacts task

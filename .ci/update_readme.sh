@@ -21,7 +21,7 @@ python3 "../tekton-catalog/.ci/update_readme.py" \
   --output "$(pwd)/README.md" \
   --summary-anchor-output "#### Build - Tekton Task(s)" \
   --details-anchor-output "#### Build - Tekton Task(s)" \
-  "$(pwd)/.build_pipeline"
+  --file "$(pwd)/.build_pipeline/*.yaml"
 
 python3 ../tekton-catalog/.ci/generate_pipeline_doc.py \
   --file "$(pwd)/.deploy_rolling_kubernetes_pipeline/*.yaml" \
@@ -39,7 +39,7 @@ python3 "../tekton-catalog/.ci/update_readme.py" \
   --output "$(pwd)/README.md" \
   --summary-anchor-output "#### Rolling Deployment - Tekton Task(s)" \
   --details-anchor-output "#### Rolling Deployment - Tekton Task(s)" \
-  "$(pwd)/.deploy_rolling_kubernetes_pipeline"
+  --file "$(pwd)/.deploy_rolling_kubernetes_pipeline/*.yaml"
 
 python3 ../tekton-catalog/.ci/generate_pipeline_doc.py \
   --file "$(pwd)/.deploy_blue_green_pipeline/*.yaml" \
@@ -57,7 +57,7 @@ python3 "../tekton-catalog/.ci/update_readme.py" \
   --output "$(pwd)/README.md" \
   --summary-anchor-output "#### Blue-Green Deployment - Tekton Task(s)" \
   --details-anchor-output "#### Blue-Green Deployment - Tekton Task(s)" \
-  "$(pwd)/.deploy_blue_green_pipeline"
+  --file "$(pwd)/.deploy_blue_green_pipeline/*.yaml"
 
 python3 ../tekton-catalog/.ci/generate_pipeline_doc.py \
   --file "$(pwd)/.deploy_canary_pipeline/*.yaml" \
@@ -75,7 +75,7 @@ python3 "../tekton-catalog/.ci/update_readme.py" \
   --output "$(pwd)/README.md" \
   --summary-anchor-output "#### Canary Deployment - Tekton Task(s)" \
   --details-anchor-output "#### Canary Deployment - Tekton Task(s)" \
-  "$(pwd)/.deploy_canary_pipeline"
+  --file "$(pwd)/.deploy_canary_pipeline/*.yaml"
 
 python3 ../tekton-catalog/.ci/generate_pipeline_doc.py \
   --file "$(pwd)/.deploy_rolling_satellite_pipeline/*.yaml" \
@@ -93,4 +93,4 @@ python3 "../tekton-catalog/.ci/update_readme.py" \
   --output "$(pwd)/README.md" \
   --summary-anchor-output "#### Satellite Deployment - Tekton Task(s)" \
   --details-anchor-output "#### Satellite Deployment - Tekton Task(s)" \
-  "$(pwd)/.deploy_rolling_satellite_pipeline"
+  --file "$(pwd)/.deploy_rolling_satellite_pipeline/*.yaml"
