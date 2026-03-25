@@ -22,7 +22,7 @@ spec:
       description: force failure of task when docker lint errors are found
       default: "true"
     - name: custom-image-registry-dockerconfigjson
-      description: |
+      description: >-
         dockerconfigjson for custom images used in pipeline tasks.
         See https://cloud.ibm.com/docs/devsecops?topic=devsecops-troubleshoot-devsecops#troubleshoot-pipe-abort-early
       default: "eyJhdXRocyI6e319" # ie. {"auths":{}} base64 encoded
@@ -36,15 +36,19 @@ spec:
     - name: image-name
       description: image name
     - name: path-to-context
+      description: the path to the context that is used for the build (`.` meaning current directory)
       default: "."
     - name: path-to-dockerfile
+      description: the path to the Dockerfile that is used for the build (`.` meaning current directory)
       default: "."
     - name: dockerfile
+      description: The name of the Dockerfile to use for building the image
       default: "Dockerfile"
     - name: fail-on-scanned-issues
       description: force failure of task when vulnerability advisor scan issues are found
       default: "false"
     - name: pipeline-debug
+      description: Pipeline debug mode. Value can be 0 or 1.
       default: "0"
     - name: inventoryRepo
       description: The variable storing git integration for the repository storing build inventory with the toolchain
@@ -137,6 +141,8 @@ apiVersion: tekton.dev/v1
 kind: EventListener
 metadata:
   name: manual-run
+  annotations:
+    tekton.dev/displayName: "manual run listener"
 spec:
   triggers:
     - binding:
@@ -165,6 +171,8 @@ apiVersion: tekton.dev/v1
 kind: EventListener
 metadata:
   name: github-ent-commit
+  annotations:
+    tekton.dev/displayName: "github enterprise commit push event listener"
 spec:
   triggers:
     - bindings: 
@@ -193,6 +201,8 @@ apiVersion: tekton.dev/v1
 kind: EventListener
 metadata:
   name: github-commit
+  annotations:
+    tekton.dev/displayName: "github commit push event listener"
 spec:
   triggers:
     - bindings:  
@@ -221,6 +231,8 @@ apiVersion: tekton.dev/v1
 kind: EventListener
 metadata:
   name: grit-or-gitlab-commit
+  annotations:
+    tekton.dev/displayName: "GRIT/gitlab commit push event listener"
 spec:
   triggers:
     - bindings:   
@@ -251,6 +263,8 @@ apiVersion: tekton.dev/v1
 kind: EventListener
 metadata:
   name: bitbucket-commit
+  annotations:
+    tekton.dev/displayName: "bitbucket commit push event listener"
 spec:
   triggers:
     - binding:

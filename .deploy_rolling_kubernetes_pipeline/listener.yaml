@@ -127,6 +127,8 @@ apiVersion: tekton.dev/v1
 kind: EventListener
 metadata:
   name: manual-run
+  annotations:
+    tekton.dev/displayName: "manual run listener"
 spec:
   triggers:
     - binding:
@@ -155,6 +157,8 @@ apiVersion: tekton.dev/v1
 kind: EventListener
 metadata:
   name: github-ent-commit
+  annotations:
+    tekton.dev/displayName: "github enterprise commit push event listener"
 spec:
   triggers:
     - bindings: 
@@ -183,6 +187,8 @@ apiVersion: tekton.dev/v1
 kind: EventListener
 metadata:
   name: github-commit
+  annotations:
+    tekton.dev/displayName: "github commit push event listener"
 spec:
   triggers:
     - bindings:  
@@ -211,6 +217,8 @@ apiVersion: tekton.dev/v1
 kind: EventListener
 metadata:
   name: grit-or-gitlab-commit
+  annotations:
+    tekton.dev/displayName: "GRIT/gitlab commit push event listener"
 spec:
   triggers:
     - bindings:   
@@ -241,6 +249,8 @@ apiVersion: tekton.dev/v1
 kind: EventListener
 metadata:
   name: bitbucket-commit
+  annotations:
+    tekton.dev/displayName: "bitbucket commit push event listener"
 spec:
   triggers:
     - binding:

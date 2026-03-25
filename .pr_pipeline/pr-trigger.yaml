@@ -27,7 +27,7 @@ spec:
       default: ""
 
     - name: custom-image-registry-dockerconfigjson
-      description: |
+      description: >-
         dockerconfigjson for custom images used in pipeline tasks.
         See https://cloud.ibm.com/docs/devsecops?topic=devsecops-troubleshoot-devsecops#troubleshoot-pipe-abort-early
       default: "eyJhdXRocyI6e319" # ie. {"auths":{}} base64 encoded
